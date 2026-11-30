@@ -30,7 +30,7 @@ spec:
     spec:
       containers:
         - name: fsl-challenge
-          image: ahmedzenba/fsl-challenge:latest
+          image: ahmedzenbaa/fsl-challenge:latest
           ports:
             - containerPort: 8080
               name: web
