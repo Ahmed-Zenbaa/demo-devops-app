@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 env:
-  DOCKER_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/demo-devops-nodejs-app
+  DOCKER_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/fsl-challenge
 
 jobs:
   deploy:
@@ -53,7 +53,7 @@ jobs:
         run: |
           ssh \
             -i ~/.ssh/ec2_key \
-            ubuntu@${{ secrets.EC2_HOST }} \
+            ec2-user@${{ secrets.EC2_HOST }} \
             "cd /opt/demo-devops-nodejs-app && \
              docker compose pull && \
              docker compose up -d && \
