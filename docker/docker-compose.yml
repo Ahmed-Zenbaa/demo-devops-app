@@ -1,0 +1,7 @@
+services:
+  app:
+    image: ahmedzenbaa/fsl-challenge
+    container_name: fsl-challenge
+    restart: always
+    ports:
+      - "8080:8080"

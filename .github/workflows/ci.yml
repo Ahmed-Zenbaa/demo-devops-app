@@ -1,12 +1,11 @@
-name: DevOps Challenge - Node.js CI
+name: DevOps Challenge - CI
 
 on:
   workflow_dispatch:
   pull_request:
-    types:
-      - opened
-      - synchronize
-      - reopened
+    branches:
+      - main
+    types: [opened, synchronize, reopened]
 
 permissions:
   contents: read
