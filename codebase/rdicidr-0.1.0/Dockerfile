@@ -14,8 +14,8 @@ FROM node:15-alpine AS production
 
 WORKDIR /app
 
-COPY package*.json ./
-RUN npm install --omit=dev
+# COPY package*.json ./
+# RUN npm install --omit=dev
 
 COPY --from=builder /build/build ./build
 COPY --from=builder /build/public ./public
