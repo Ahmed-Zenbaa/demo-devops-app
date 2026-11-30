@@ -8,6 +8,7 @@ RUN npm install
 
 COPY . .
 RUN npm run build
+RUN ls -la
 
 # Production Stage
 FROM node:15-alpine AS production
