@@ -18,6 +18,7 @@ COPY package*.json ./
 RUN npm install --omit=dev
 
 COPY --from=builder /build/build ./build
+COPY --from=builder /build/public ./public
 
 ENV PORT=8080
 EXPOSE 8080
