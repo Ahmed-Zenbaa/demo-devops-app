@@ -6,9 +6,10 @@ metadata:
   annotations:
     nginx.ingress.kubernetes.io/rewrite-target: /
 spec:
-  ingressClassName: nginx
+  ingressClassName: traefik
   rules:
-  - http:
+  - host: fsl-challenge.me
+    http:
       paths:
       - path: /
         pathType: Prefix
