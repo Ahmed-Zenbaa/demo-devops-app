@@ -1,20 +1,18 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: fsl-challenge-ingress
-  namespace: production
-  # annotations:
-  #   nginx.ingress.kubernetes.io/rewrite-target: /
+  name: minimal-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
 spec:
-  ingressClassName: traefik
+  ingressClassName: nginx-example
   rules:
-  - host: fsl-challenge.me
-    http:
+  - http:
       paths:
-      - path: /
+      - path: /testpath
         pathType: Prefix
         backend:
           service:
-            name: fsl-challenge-headless
+            name: test
             port:
-              number: 8080
+              number: 80

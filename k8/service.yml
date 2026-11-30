@@ -1,36 +1,15 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: fsl-challenge-headless
-  namespace: production
+  name: ingress-wildcard-host
 spec:
   ports:
   - port: 8080
     name: web
   clusterIP: None
   selector:
-    app: fsl-challenge
+    app: app-name
 ---
 apiVersion: apps/v1
 kind: StatefulSet
 ## TODO: Complete the rest
-metadata:
-  name: fsl-challenge-sts
-  namespace: production
-spec:
-  serviceName: fsl-challenge-headless
-  replicas: 3
-  selector:
-    matchLabels:
-      app: fsl-challenge
-  template:
-    metadata:
-      labels:
-        app: fsl-challenge
-    spec:
-      containers:
-        - name: fsl-challenge
-          image: ahmedzenbaa/fsl-challenge:latest
-          ports:
-            - containerPort: 8080
-              name: web
