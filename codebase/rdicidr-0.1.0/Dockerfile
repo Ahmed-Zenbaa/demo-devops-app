@@ -19,6 +19,7 @@ RUN npm install --omit=dev
 
 COPY --from=builder /build/build ./build
 COPY --from=builder /build/public ./public
+COPY --from=builder /build/src ./src
 
 ENV PORT=8080
 EXPOSE 8080
