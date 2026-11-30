@@ -1,21 +1,25 @@
-FROM node:15 as builder
+# Build Stage
+FROM node:15 AS builder
 
-WORKDIR
+WORKDIR /build
 
-COPY
+COPY package*.json ./
+RUN npm install
 
-RUN 
+COPY . .
+RUN npm run build
 
-COPY
+# Production Stage
+FROM node:15-alpine AS production
 
-RUN 
+WORKDIR /app
 
-FROM
+COPY package*.json ./
+RUN npm install --omit=dev
 
-WORKDIR
+COPY --from=builder /build/dist ./dist
 
-COPY
+ENV PORT=8080
+EXPOSE 8080
 
-RUN 
-
-ENTRYPOINT 
+ENTRYPOINT ["npm", "start"]
